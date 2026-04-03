@@ -6,6 +6,7 @@ import type {ComponentProps} from 'react';
 
 import {Preferences} from 'mattermost-redux/constants';
 
+import matchMedia from 'tests/helpers/match_media.mock';
 import {renderWithContext, screen, userEvent, waitFor} from 'tests/react_testing_utils';
 
 import UserSettingsTheme from './user_settings_theme';
@@ -33,6 +34,11 @@ describe('components/user_settings/display/user_settings_theme/user_settings_the
         applyToAllTeams: true,
         areAllSectionsInactive: false,
     };
+
+    afterEach(() => {
+        matchMedia.clear();
+        jest.clearAllMocks();
+    });
 
     it('should match snapshot', () => {
         const {container} = renderWithContext(
@@ -101,7 +107,7 @@ describe('components/user_settings/display/user_settings_theme/user_settings_the
         );
 
         // The applyToAllTeams checkbox should be checked by default (from props)
-        const checkbox = screen.getByRole('checkbox');
+        const checkbox = screen.getByLabelText('Apply new theme to all my teams');
         expect(checkbox).toBeChecked();
 
         // Click Save to trigger submitTheme

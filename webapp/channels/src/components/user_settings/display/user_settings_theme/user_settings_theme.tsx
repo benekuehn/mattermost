@@ -13,6 +13,11 @@ import SettingItemMin from 'components/setting_item_min';
 import type SettingItemMinComponent from 'components/setting_item_min';
 
 import {Constants} from 'utils/constants';
+import {
+    getEffectiveTheme,
+    getThemeAppearancePreference,
+    setThemeAppearancePreference,
+} from 'utils/theme_preferences';
 import {applyTheme} from 'utils/utils';
 
 import type {ModalData} from 'types/actions';
@@ -42,6 +47,7 @@ type State = {
     type: string;
     showAllTeamsCheckbox: boolean;
     applyToAllTeams: boolean;
+    followSystemTheme: boolean;
     serverError: string;
     theme: Theme;
 };
@@ -49,6 +55,7 @@ type State = {
 export default class ThemeSetting extends React.PureComponent<Props, State> {
     minRef: RefObject<SettingItemMinComponent>;
     originalTheme: Theme;
+    originalFollowSystemTheme: boolean;
     constructor(props: Props) {
         super(props);
 
@@ -59,6 +66,7 @@ export default class ThemeSetting extends React.PureComponent<Props, State> {
         };
 
         this.originalTheme = Object.assign({}, this.state.theme);
+        this.originalFollowSystemTheme = this.state.followSystemTheme;
         this.minRef = React.createRef();
     }
 
@@ -73,7 +81,7 @@ export default class ThemeSetting extends React.PureComponent<Props, State> {
 
     componentWillUnmount() {
         if (this.props.selected) {
-            applyTheme(this.props.theme);
+            applyTheme(getEffectiveTheme(this.props.theme, getThemeAppearancePreference() === 'system'));
         }
     }
 
@@ -88,6 +96,7 @@ export default class ThemeSetting extends React.PureComponent<Props, State> {
             type: theme.type || 'premade',
             showAllTeamsCheckbox: props.showAllTeamsCheckbox,
             applyToAllTeams: props.applyToAllTeams,
+            followSystemTheme: getThemeAppearancePreference() === 'system',
             serverError: '',
             isSaving: false,
         };
@@ -103,6 +112,7 @@ export default class ThemeSetting extends React.PureComponent<Props, State> {
         this.setState({isSaving: true});
 
         await this.props.actions.saveTheme(teamId, this.state.theme);
+        setThemeAppearancePreference(this.state.followSystemTheme ? 'system' : 'saved');
 
         if (this.state.applyToAllTeams) {
             await this.props.actions.deleteTeamSpecificThemes();
@@ -110,42 +120,53 @@ export default class ThemeSetting extends React.PureComponent<Props, State> {
 
         this.props.setRequireConfirm?.(false);
         this.originalTheme = Object.assign({}, this.state.theme);
+        this.originalFollowSystemTheme = this.state.followSystemTheme;
         this.props.updateSection('');
         this.setState({isSaving: false});
     };
 
     updateTheme = (theme: Theme): void => {
-        let themeChanged = this.state.theme.length === theme.length;
-        if (!themeChanged) {
-            for (const field in theme) {
-                if (Object.hasOwn(theme, field)) {
-                    if (this.state.theme[field] !== theme[field]) {
-                        themeChanged = true;
-                        break;
-                    }
-                }
-            }
-        }
+        const themeChanged = this.haveThemesChanged(this.state.theme, theme) || this.state.followSystemTheme !== this.originalFollowSystemTheme;
 
         this.props.setRequireConfirm?.(themeChanged);
 
         this.setState({theme});
-        applyTheme(theme);
+        applyTheme(getEffectiveTheme(theme, this.state.followSystemTheme));
     };
 
     updateType = (type: string): void => this.setState({type});
+
+    updateFollowSystemTheme = (followSystemTheme: boolean): void => {
+        const themeChanged = this.haveThemesChanged(this.originalTheme, this.state.theme) || followSystemTheme !== this.originalFollowSystemTheme;
+
+        this.props.setRequireConfirm?.(themeChanged);
+
+        this.setState({followSystemTheme});
+        applyTheme(getEffectiveTheme(this.state.theme, followSystemTheme));
+    };
 
     resetFields = (): void => {
         const state = this.getStateFromProps();
         state.serverError = '';
         this.setState(state);
 
-        applyTheme(state.theme);
+        applyTheme(getEffectiveTheme(state.theme, state.followSystemTheme));
 
         this.props.setRequireConfirm?.(false);
     };
 
     handleUpdateSection = (section: string): void => this.props.updateSection(section);
+
+    haveThemesChanged = (themeA: Theme, themeB: Theme): boolean => {
+        const keys = new Set([...Object.keys(themeA), ...Object.keys(themeB)]);
+        for (const key of keys) {
+            if (themeA[key] !== themeB[key]) {
+                return true;
+            }
+        }
+
+        return false;
+    };
 
     render() {
         let serverError;
@@ -157,7 +178,7 @@ export default class ThemeSetting extends React.PureComponent<Props, State> {
 
         let custom;
         let premade;
-        if (displayCustom && this.props.allowCustomThemes) {
+        if (!this.state.followSystemTheme && displayCustom && this.props.allowCustomThemes) {
             custom = (
                 <div key='customThemeChooser'>
                     <CustomThemeChooser
@@ -166,7 +187,7 @@ export default class ThemeSetting extends React.PureComponent<Props, State> {
                     />
                 </div>
             );
-        } else {
+        } else if (!this.state.followSystemTheme) {
             premade = (
                 <div key='premadeThemeChooser'>
                     <br/>
@@ -182,7 +203,33 @@ export default class ThemeSetting extends React.PureComponent<Props, State> {
         if (this.props.selected) {
             const inputs = [];
 
-            if (this.props.allowCustomThemes) {
+            inputs.push(
+                <div
+                    key='followSystemTheme'
+                    className='checkbox'
+                >
+                    <label>
+                        <input
+                            id='followSystemTheme'
+                            type='checkbox'
+                            checked={this.state.followSystemTheme}
+                            onChange={(e) => this.updateFollowSystemTheme(e.target.checked)}
+                        />
+                        <FormattedMessage
+                            id='user.settings.display.theme.followSystem'
+                            defaultMessage='Follow system appearance on this device'
+                        />
+                    </label>
+                    <div className='pt-2'>
+                        <FormattedMessage
+                            id='user.settings.display.theme.followSystemHelp'
+                            defaultMessage='When enabled, the webapp uses Quartz in light mode and Onyx in dark mode. This setting is local to this browser.'
+                        />
+                    </div>
+                </div>,
+            );
+
+            if (!this.state.followSystemTheme && this.props.allowCustomThemes) {
                 inputs.push(
                     <div
                         key='premadeCustom'
@@ -238,7 +285,7 @@ export default class ThemeSetting extends React.PureComponent<Props, State> {
                         </ExternalLink>
                     </div>,
                 );
-            } else {
+            } else if (!this.state.followSystemTheme) {
                 inputs.push(premade);
             }
 
