@@ -525,6 +525,24 @@ describe('Selectors.Preferences', () => {
                     },
                 },
             } as unknown as GlobalState).codeTheme).not.toEqual(Preferences.THEMES.indigo.codeTheme);
+
+            expect(Selectors.getTheme({
+                entities: {
+                    general: {
+                        config: {
+                            DefaultTheme: 'codex_dark',
+                        },
+                    },
+                    teams: {
+                        currentTeamId: null,
+                    },
+                    preferences: {
+                        myPreferences: {
+                            [getPreferenceKey(Preferences.CATEGORY_THEME, '')]: null,
+                        },
+                    },
+                },
+            } as unknown as GlobalState).buttonBg).toEqual(Preferences.THEMES.codex_dark.buttonBg);
         });
 
         it('returns the "default" theme if the server-configured value is not present', () => {

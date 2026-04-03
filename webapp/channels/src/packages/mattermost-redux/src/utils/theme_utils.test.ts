@@ -91,6 +91,12 @@ describe('ThemeUtils', () => {
             const input = {type: 'sometype' as any};
             expect(ThemeUtils.setThemeDefaults(input).type).toEqual('sometype');
         });
+
+        it('returns the source theme for built-in Codex themes', () => {
+            expect(ThemeUtils.setThemeDefaults({type: 'Codex Dark'}).centerChannelBg).toEqual(
+                Preferences.THEMES.codex_dark.centerChannelBg,
+            );
+        });
     });
 });
 

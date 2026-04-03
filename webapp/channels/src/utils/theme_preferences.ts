@@ -10,8 +10,8 @@ export const THEME_APPEARANCE_CHANGE_EVENT = 'themeappearancechange';
 
 const THEME_APPEARANCE_PREFERENCE_KEY = 'themeAppearancePreference';
 
-const SYSTEM_LIGHT_THEME_KEY: ThemeKey = 'quartz';
-const SYSTEM_DARK_THEME_KEY: ThemeKey = 'onyx';
+const SYSTEM_LIGHT_THEME_KEY: ThemeKey = 'codex_light';
+const SYSTEM_DARK_THEME_KEY: ThemeKey = 'codex_dark';
 
 export type ThemeAppearancePreference = 'saved' | 'system';
 export type ColorSchemePreference = 'light' | 'dark';

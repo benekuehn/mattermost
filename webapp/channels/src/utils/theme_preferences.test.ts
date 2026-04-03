@@ -12,15 +12,15 @@ describe('theme_preferences', () => {
         expect(theme).toBe(Preferences.THEMES.indigo);
     });
 
-    test('returns Quartz in light mode when system mode is enabled', () => {
+    test('returns Codex Light in light mode when system mode is enabled', () => {
         const theme = getEffectiveTheme(Preferences.THEMES.indigo, true, 'light');
 
-        expect(theme).toBe(Preferences.THEMES.quartz);
+        expect(theme).toBe(Preferences.THEMES.codex_light);
     });
 
-    test('returns Onyx in dark mode when system mode is enabled', () => {
+    test('returns Codex Dark in dark mode when system mode is enabled', () => {
         const theme = getEffectiveTheme(Preferences.THEMES.quartz, true, 'dark');
 
-        expect(theme).toBe(Preferences.THEMES.onyx);
+        expect(theme).toBe(Preferences.THEMES.codex_dark);
     });
 });

@@ -6197,6 +6197,14 @@ const AdminDefinition: AdminDefinitionType = {
                                     value: 'onyx',
                                     display_name: defineMessage({id: 'admin.experimental.defaultTheme.options.onyx', defaultMessage: 'Onyx'}),
                                 },
+                                {
+                                    value: 'codex_light',
+                                    display_name: defineMessage({id: 'admin.experimental.defaultTheme.options.codexLight', defaultMessage: 'Codex Light'}),
+                                },
+                                {
+                                    value: 'codex_dark',
+                                    display_name: defineMessage({id: 'admin.experimental.defaultTheme.options.codexDark', defaultMessage: 'Codex Dark'}),
+                                },
                             ],
                             isHidden: it.any(
                                 it.not(it.licensed),

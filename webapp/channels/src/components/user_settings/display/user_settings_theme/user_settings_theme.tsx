@@ -223,7 +223,7 @@ export default class ThemeSetting extends React.PureComponent<Props, State> {
                     <div className='pt-2'>
                         <FormattedMessage
                             id='user.settings.display.theme.followSystemHelp'
-                            defaultMessage='When enabled, the webapp uses Quartz in light mode and Onyx in dark mode. This setting is local to this browser.'
+                            defaultMessage='When enabled, the webapp uses Codex Light in light mode and Codex Dark in dark mode. This setting is local to this browser.'
                         />
                     </div>
                 </div>,

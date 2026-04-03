@@ -130,6 +130,8 @@ const themeTypeMap: ThemeTypeMap = {
     Quartz: 'quartz',
     Indigo: 'indigo',
     Onyx: 'onyx',
+    'Codex Light': 'codex_light',
+    'Codex Dark': 'codex_dark',
 };
 
 // setThemeDefaults will set defaults on the theme for any unset properties.
