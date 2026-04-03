@@ -201,7 +201,7 @@ h6.markdown__heading {
         border-right: 1px solid #ccc;
         margin-right: 12px;
         color: #ccc;
-        font-family: Menlo, Monaco, Consolas, "Courier New", monospace; // Match the fonts that code elements use
+        font-family: var(--font-mono);
         user-select: none;
     }
 

@@ -120,7 +120,7 @@ class PlainLogList extends React.PureComponent<Props, State> {
         for (let i = 0; i < this.props.logs.length; i++) {
             const style: React.CSSProperties = {
                 whiteSpace: 'nowrap',
-                fontFamily: 'monospace',
+                fontFamily: 'Menlo, SFMono-Regular, Monaco, Consolas, Liberation Mono, Courier New, monospace',
                 color: '',
             };
 

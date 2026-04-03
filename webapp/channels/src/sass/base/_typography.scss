@@ -31,13 +31,27 @@ a {
 body {
     @include mixins.font-smoothing;
 
-    font-family: 'Open Sans', sans-serif;
+    font-family: var(--font-sans);
 }
 
 h1,
 h2,
 h3 {
-    font-family: Metropolis, sans-serif;
+    font-family: var(--font-display);
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: var(--font-sans);
+}
+
+code,
+pre,
+kbd,
+samp {
+    font-family: var(--font-mono);
 }
 
 h1 {
@@ -110,42 +124,66 @@ ol {
     font-family: 'Metropolis';
     font-style: normal;
     font-weight: 600;
-    src: url('../fonts/Metropolis-SemiBold.woff') format('woff');
+    src:
+        local('SF Pro Display'),
+        local('SF Pro Text'),
+        local('Helvetica Neue'),
+        url('../fonts/Metropolis-SemiBold.woff') format('woff');
 }
 
 @font-face {
     font-family: 'Metropolis';
     font-style: italic;
     font-weight: 600;
-    src: url('../fonts/Metropolis-SemiBoldItalic.woff') format('woff');
+    src:
+        local('SF Pro Display'),
+        local('SF Pro Text'),
+        local('Helvetica Neue'),
+        url('../fonts/Metropolis-SemiBoldItalic.woff') format('woff');
 }
 
 @font-face {
     font-family: 'Metropolis';
     font-style: normal;
     font-weight: 400;
-    src: url('../fonts/Metropolis-Regular.woff') format('woff');
+    src:
+        local('SF Pro Display'),
+        local('SF Pro Text'),
+        local('Helvetica Neue'),
+        url('../fonts/Metropolis-Regular.woff') format('woff');
 }
 
 @font-face {
     font-family: 'Metropolis';
     font-style: italic;
     font-weight: 400;
-    src: url('../fonts/Metropolis-RegularItalic.woff') format('woff');
+    src:
+        local('SF Pro Display'),
+        local('SF Pro Text'),
+        local('Helvetica Neue'),
+        url('../fonts/Metropolis-RegularItalic.woff') format('woff');
 }
 
 @font-face {
     font-family: 'Metropolis';
     font-style: normal;
     font-weight: 300;
-    src: url('../fonts/Metropolis-Light.woff') format('woff');
+    src:
+        local('SF Pro Display'),
+        local('SF Pro Text'),
+        local('Helvetica Neue'),
+        url('../fonts/Metropolis-Light.woff') format('woff');
 }
 
 @font-face {
     font-family: 'Metropolis';
     font-style: italic;
     font-weight: 300;
-    src: url('../fonts/Metropolis-LightItalic.woff') format('woff');
+    src:
+        local('SF Pro Display'),
+        local('SF Pro Text'),
+        local('Helvetica Neue'),
+        url('../fonts/Metropolis-LightItalic.woff') format('woff');
 }
 
 /* open-sans-300 - vietnamese_latin-ext_latin_greek-ext_greek_cyrillic-ext_cyrillic */
@@ -154,6 +192,9 @@ ol {
     font-style: normal;
     font-weight: 300;
     src:
+        local('SF Pro Text'),
+        local('SF Pro Display'),
+        local('Helvetica Neue'),
         local(''),
         url('../fonts/open-sans-v18-vietnamese_latin-ext_latin_greek-ext_greek_cyrillic-ext_cyrillic-300.woff2') format('woff2'), /* Chrome 26+, Opera 23+, Firefox 39+ */
         url('../fonts/open-sans-v18-vietnamese_latin-ext_latin_greek-ext_greek_cyrillic-ext_cyrillic-300.woff') format('woff'); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
@@ -165,6 +206,9 @@ ol {
     font-style: italic;
     font-weight: 300;
     src:
+        local('SF Pro Text'),
+        local('SF Pro Display'),
+        local('Helvetica Neue'),
         local(''),
         url('../fonts/open-sans-v18-vietnamese_latin-ext_latin_greek-ext_greek_cyrillic-ext_cyrillic-300italic.woff2') format('woff2'), /* Chrome 26+, Opera 23+, Firefox 39+ */
         url('../fonts/open-sans-v18-vietnamese_latin-ext_latin_greek-ext_greek_cyrillic-ext_cyrillic-300italic.woff') format('woff'); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
@@ -176,6 +220,9 @@ ol {
     font-style: normal;
     font-weight: 400;
     src:
+        local('SF Pro Text'),
+        local('SF Pro Display'),
+        local('Helvetica Neue'),
         local(''),
         url('../fonts/open-sans-v18-vietnamese_latin-ext_latin_greek-ext_greek_cyrillic-ext_cyrillic-regular.woff2') format('woff2'), /* Chrome 26+, Opera 23+, Firefox 39+ */
         url('../fonts/open-sans-v18-vietnamese_latin-ext_latin_greek-ext_greek_cyrillic-ext_cyrillic-regular.woff') format('woff'); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
@@ -187,6 +234,9 @@ ol {
     font-style: italic;
     font-weight: 400;
     src:
+        local('SF Pro Text'),
+        local('SF Pro Display'),
+        local('Helvetica Neue'),
         local(''),
         url('../fonts/open-sans-v18-vietnamese_latin-ext_latin_greek-ext_greek_cyrillic-ext_cyrillic-italic.woff2') format('woff2'), /* Chrome 26+, Opera 23+, Firefox 39+ */
         url('../fonts/open-sans-v18-vietnamese_latin-ext_latin_greek-ext_greek_cyrillic-ext_cyrillic-italic.woff') format('woff'); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
@@ -198,6 +248,9 @@ ol {
     font-style: italic;
     font-weight: 600;
     src:
+        local('SF Pro Text'),
+        local('SF Pro Display'),
+        local('Helvetica Neue'),
         local(''),
         url('../fonts/open-sans-v18-vietnamese_latin-ext_latin_greek-ext_greek_cyrillic-ext_cyrillic-600italic.woff2') format('woff2'), /* Chrome 26+, Opera 23+, Firefox 39+ */
         url('../fonts/open-sans-v18-vietnamese_latin-ext_latin_greek-ext_greek_cyrillic-ext_cyrillic-600italic.woff') format('woff'); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
@@ -209,20 +262,23 @@ ol {
     font-style: normal;
     font-weight: 600;
     src:
+        local('SF Pro Text'),
+        local('SF Pro Display'),
+        local('Helvetica Neue'),
         local(''),
         url('../fonts/open-sans-v18-vietnamese_latin-ext_latin_greek-ext_greek_cyrillic-ext_cyrillic-600.woff2') format('woff2'), /* Chrome 26+, Opera 23+, Firefox 39+ */
         url('../fonts/open-sans-v18-vietnamese_latin-ext_latin_greek-ext_greek_cyrillic-ext_cyrillic-600.woff') format('woff'); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
 }
 
 .app__body.font--open_sans {
-    font-family: 'Open Sans', sans-serif;
+    font-family: var(--font-sans);
 }
 
 .app__body {
     h1,
     h2,
     h3 {
-        font-family: Metropolis, sans-serif;
+        font-family: var(--font-display);
     }
 }
 

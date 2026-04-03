@@ -31,6 +31,9 @@
     --secondary-blue: #22406d;
     --denim-button-bg: #1c58d9;
     --title-color-indigo-500: #1e325c;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, sans-serif;
+    --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+    --font-mono: Menlo, 'SFMono-Regular', Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 
     // Default RGB values to be replaced by applyTheme() (do not add opacity mutations here)
     // these are define to prevent flashes of unstyled content

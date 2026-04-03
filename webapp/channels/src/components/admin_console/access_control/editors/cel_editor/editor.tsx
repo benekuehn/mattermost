@@ -39,7 +39,7 @@ const MONACO_EDITOR_OPTIONS: monaco.editor.IStandaloneEditorConstructionOptions 
     autoSurround: 'never',
     codeLens: false,
     folding: false,
-    fontFamily: 'monospace',
+    fontFamily: 'Menlo, SFMono-Regular, Monaco, Consolas, Liberation Mono, Courier New, monospace',
     hideCursorInOverviewRuler: true,
     fontSize: 12,
     guides: {indentation: false},
